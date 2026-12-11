@@ -106,7 +106,7 @@ function agregarProducto() {
     }
 }
 
-document.getElementById("btnAgregarProducto").addEventListener("click", agregarProducto);
+agregarProducto();
 
 
 // ===============================
