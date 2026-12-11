@@ -1,11 +1,6 @@
-// =====================================================
-// Evaluación Final: Trabajo Integrador - JavaScript
-// =====================================================
-
-
-// =====================================================
+// ===============================
 // 1. Diccionario
-// =====================================================
+// ===============================
 
 let diccionario = [{
     palabra: "peregrino",
@@ -24,17 +19,13 @@ let diccionario = [{
     definicion: "Acción o actividad de recolectar los frutos de la tierra.Conjunto de frutos recolectados.",
 }];
 
-const inputPalabra = document.getElementById("palabra");
-const btnDefinicion = document.getElementById("btnDefinicion");
-const recuadroCeleste = document.getElementById("recuadroCeleste");
+let inputPalabra = document.getElementById("palabra");
+let btnDefinicion = document.getElementById("btnDefinicion");
+let recuadroCeleste = document.getElementById("recuadroCeleste");
 
 function buscarDefinicion() {
-    // Pasamos a minúsculas y quitamos espacios para que "Peregrino " también funcione
-    const palabraIngresada = inputPalabra.value.trim().toLowerCase();
-
-    const resultado = diccionario.find(function (item) {
-        return item.palabra === palabraIngresada;
-    });
+    let palabraBuscada = inputPalabra.value.toLowerCase();
+    let resultado = diccionario.find(item => item.palabra == palabraBuscada);
 
     if (resultado) {
         recuadroCeleste.innerText = resultado.definicion;
@@ -45,40 +36,30 @@ function buscarDefinicion() {
 
 btnDefinicion.addEventListener("click", buscarDefinicion);
 
-// Evitamos que el formulario recargue la página si se presiona Enter
-document.getElementById("formDiccionario").addEventListener("submit", function (e) {
-    e.preventDefault();
-    buscarDefinicion();
-});
 
-
-// =====================================================
+// ===============================
 // 2. Comprando muebles
-// =====================================================
+// ===============================
 
-const contador = document.getElementById("contador");
-const total = document.getElementById("total");
-const btnComprar = document.getElementById("btnComprar");
-const btnSacarItem = document.getElementById("sacarItem");
-const precioSilla = Number(document.getElementById("precioSilla").innerText);
+let contador = document.getElementById("contador");
+let total = document.getElementById("total");
+let btnComprar = document.getElementById("btnComprar");
+let btnSacarItem = document.getElementById("sacarItem");
 
-let cantidadProductos = 0;
-
-function actualizarCanasto() {
-    contador.innerText = cantidadProductos;
-    total.innerText = "TOTAL: $" + cantidadProductos * precioSilla;
-}
+let precio = 2500;
+let cantidad = 0;
 
 function comprar() {
-    cantidadProductos++;
-    actualizarCanasto();
+    cantidad = cantidad + 1;
+    contador.innerText = cantidad;
+    total.innerText = "TOTAL: $" + cantidad * precio;
 }
 
 function sacarProducto() {
-    // No podemos tener menos de 0 productos
-    if (cantidadProductos > 0) {
-        cantidadProductos--;
-        actualizarCanasto();
+    if (cantidad > 0) {
+        cantidad = cantidad - 1;
+        contador.innerText = cantidad;
+        total.innerText = "TOTAL: $" + cantidad * precio;
     }
 }
 
@@ -86,14 +67,14 @@ btnComprar.addEventListener("click", comprar);
 btnSacarItem.addEventListener("click", sacarProducto);
 
 
-// =====================================================
+// ===============================
 // 3. Sumando productos al stock
-// =====================================================
+// ===============================
 
 let usuarioAdministrador = "Cosme Fulanito";
 let password = "Admin123";
 
-// Se renombra a "productosStock" para no chocar con la lista del ejercicio 9
+// Le cambio el nombre a la lista porque en el ejercicio 9 hay otra lista llamada "productos"
 let productosStock = [{
     nombre: "remera",
     precio: 2500,
@@ -105,97 +86,79 @@ let productosStock = [{
 }];
 
 function agregarProducto() {
-    const usuario = prompt("Ingrese su usuario:");
-    const pass = prompt("Ingrese su contraseña:");
+    let usuario = prompt("Ingrese su usuario");
+    let pass = prompt("Ingrese su contraseña");
 
-    if (usuario !== usuarioAdministrador || pass !== password) {
-        alert("Usuario o contraseña incorrectos. Solo el administrador puede agregar productos.");
-        return;
+    if (usuario == usuarioAdministrador && pass == password) {
+        let nombreProducto = prompt("Ingrese el nombre del producto");
+        let precioProducto = Number(prompt("Ingrese el precio"));
+        let stockProducto = Number(prompt("Ingrese el stock"));
+
+        productosStock.push({
+            nombreProducto: nombreProducto,
+            precio: precioProducto,
+            stock: stockProducto
+        });
+
+        console.log(productosStock);
+    } else {
+        alert("Usted no es administrador");
     }
-
-    // El administrador ingresa los datos de a uno por vez
-    const nombreProducto = prompt("Ingrese el nombre del producto:");
-    const precio = Number(prompt("Ingrese el precio del producto:"));
-    const stock = Number(prompt("Ingrese el stock del producto:"));
-
-    if (!nombreProducto || isNaN(precio) || isNaN(stock)) {
-        alert("Datos inválidos, no se agregó el producto.");
-        return;
-    }
-
-    const nuevoProducto = {
-        nombreProducto: nombreProducto,
-        precio: precio,
-        stock: stock
-    };
-
-    productosStock.push(nuevoProducto);
-    alert("Producto agregado: " + nombreProducto);
-    console.log("Ejercicio 3 - Lista de productos actualizada:", productosStock);
 }
 
 document.getElementById("btnAgregarProducto").addEventListener("click", agregarProducto);
 
 
-// =====================================================
+// ===============================
 // 4. Jugando con la canción
-// =====================================================
+// ===============================
 
 let cancion = ["mi", "barba", "tiene", "tres", "pelos"];
 
-const frase = document.getElementById("frase");
-const inputCancion = document.getElementById("inputCancion");
-const btnSacarPalabra = document.getElementById("btnSacarPalabra");
+let frase = document.getElementById("frase");
+let inputCancion = document.getElementById("inputCancion");
+let btnSacarPalabra = document.getElementById("btnSacarPalabra");
 
-function mostrarCancion() {
-    frase.innerText = cancion.join(" ");
-}
+frase.innerText = cancion.join(" ");
 
 function sacarPalabra() {
-    const palabra = inputCancion.value.trim().toLowerCase();
-    const posicion = cancion.indexOf(palabra);
+    let posicion = cancion.indexOf(inputCancion.value);
 
-    if (posicion !== -1) {
+    if (posicion != -1) {
         cancion.splice(posicion, 1);
-        mostrarCancion();
+        frase.innerText = cancion.join(" ");
     }
 
     inputCancion.value = "";
 }
 
-mostrarCancion();
 btnSacarPalabra.addEventListener("click", sacarPalabra);
 
-document.getElementById("formCancion").addEventListener("submit", function (e) {
-    e.preventDefault();
-    sacarPalabra();
-});
 
-
-// =====================================================
+// ===============================
 // 5. Día y noche
-// =====================================================
+// ===============================
 
-const seccionNoche = document.getElementById("seccionNoche");
-const tituloNoche = document.getElementById("tituloNoche");
-const murcielago = document.getElementById("murcielago");
+let seccionNoche = document.getElementById("seccionNoche");
+let tituloNoche = document.getElementById("tituloNoche");
+let murcielago = document.getElementById("murcielago");
 
 tituloNoche.addEventListener("mouseover", function () {
     seccionNoche.style.backgroundColor = "darkblue";
-    murcielago.classList.remove("oculto");
+    murcielago.style.display = "block";
 });
 
 tituloNoche.addEventListener("mouseout", function () {
     seccionNoche.style.backgroundColor = "white";
-    murcielago.classList.add("oculto");
+    murcielago.style.display = "none";
 });
 
 
-// =====================================================
+// ===============================
 // 6. Gestión de turnos
-// =====================================================
+// ===============================
 
-// Días: 1 Lunes, 2 Martes, 3 Miércoles, 4 Jueves, 5 Viernes, 6 Sábado, 7 Domingo
+// 1 Lunes, 2 Martes, 3 Miércoles, 4 Jueves, 5 Viernes, 6 Sábado, 7 Domingo
 const turnos = [{
     especialidad: "Cardiología",
     paciente: "Marcos González",
@@ -218,25 +181,28 @@ const turnos = [{
     horario: "08:15"
 }];
 
-function filtrarTurnosPorEspecialidad(especialidad) {
-    const resultado = turnos.filter(function (turno) {
-        return turno.especialidad.toLowerCase() === especialidad.toLowerCase();
-    });
+function filtrarPorEspecialidad(especialidad) {
+    let resultado = turnos.filter(turno => turno.especialidad == especialidad);
 
-    if (resultado.length === 0) {
+    if (resultado.length == 0) {
         return "No se poseen turnos agendados para la especialidad solicitada";
     }
     return resultado;
 }
 
 function obtenerProximoTurno(diaActual) {
-    let proximoTurno = null;
+    let proximoTurno;
     let menorDistancia = 8;
 
-    for (const turno of turnos) {
-        // Cuántos días faltan para el turno, dando la vuelta a la semana.
-        // Ej: hoy viernes (5) y turno lunes (1): (1 - 5 + 7) % 7 = 3 días
-        const distancia = (turno.diaturno - diaActual + 7) % 7;
+    for (let turno of turnos) {
+        let distancia;
+
+        if (turno.diaturno >= diaActual) {
+            distancia = turno.diaturno - diaActual;
+        } else {
+            // el turno es la semana que viene
+            distancia = turno.diaturno + 7 - diaActual;
+        }
 
         if (distancia < menorDistancia) {
             menorDistancia = distancia;
@@ -247,78 +213,68 @@ function obtenerProximoTurno(diaActual) {
     return proximoTurno;
 }
 
-console.log("Ejercicio 6 - Turnos de Pediatría:", filtrarTurnosPorEspecialidad("Pediatría"));
-console.log("Ejercicio 6 - Turnos de Oftalmología:", filtrarTurnosPorEspecialidad("Oftalmología"));
-console.log("Ejercicio 6 - Próximo turno si hoy es Sábado (6):", obtenerProximoTurno(6));
-console.log("Ejercicio 6 - Próximo turno si hoy es Martes (2):", obtenerProximoTurno(2));
+console.log(filtrarPorEspecialidad("Pediatría"));
+console.log(filtrarPorEspecialidad("Oftalmología"));
+console.log(obtenerProximoTurno(6));
 
 
-// =====================================================
+// ===============================
 // 7. Confirmando contraseña
-// =====================================================
+// ===============================
 
-const formPassword = document.getElementById("formPassword");
-const pass1 = document.getElementById("pass1");
-const pass2 = document.getElementById("pass2");
-const mensajePassword = document.getElementById("mensajePassword");
-
-function verificarContrasenia(contrasenia, confirmacion) {
-    if (contrasenia.length < 9) {
-        return "La contraseña debe tener 9 caracteres o más";
-    }
-
-    if (!contrasenia.includes("!") && !contrasenia.includes("$") && !contrasenia.includes("*")) {
-        return "La contraseña debe tener alguno de estos símbolos: ! $ *";
-    }
-
-    if (contrasenia !== confirmacion) {
-        return "Las contraseñas no coinciden";
-    }
-
-    return "Contraseña válida";
-}
+let formPassword = document.getElementById("formPassword");
+let pass1 = document.getElementById("pass1");
+let pass2 = document.getElementById("pass2");
+let mensajePassword = document.getElementById("mensajePassword");
 
 formPassword.addEventListener("submit", function (e) {
     e.preventDefault();
-    const resultado = verificarContrasenia(pass1.value, pass2.value);
-    mensajePassword.innerText = resultado;
-    mensajePassword.style.color = resultado === "Contraseña válida" ? "green" : "red";
+
+    let contrasenia = pass1.value;
+
+    if (contrasenia.length < 9) {
+        mensajePassword.innerText = "La contraseña debe tener 9 caracteres o más";
+    } else if (!contrasenia.includes("!") && !contrasenia.includes("$") && !contrasenia.includes("*")) {
+        mensajePassword.innerText = "La contraseña debe tener alguno de estos símbolos: ! $ *";
+    } else if (contrasenia != pass2.value) {
+        mensajePassword.innerText = "Las contraseñas no coinciden";
+    } else {
+        mensajePassword.innerText = "Contraseña correcta";
+    }
 });
 
 
-// =====================================================
+// ===============================
 // 8. Taller mecánico
-// =====================================================
+// ===============================
 
 let vehiculos = [];
 
 function agregarVehiculo(marca, anio, titular) {
-    if (marca === undefined || anio === undefined || titular === undefined) {
+    if (marca == undefined || anio == undefined || titular == undefined) {
         return "no podemos agregar el vehículo ya que falta completar un dato";
     }
 
-    const vehiculo = {
-        marca: String(marca),
-        anio: Number(anio),
-        titular: String(titular),
+    let vehiculo = {
+        marca: marca,
+        anio: anio,
+        titular: titular,
         reparado: false
     };
 
     vehiculos.push(vehiculo);
-    return vehiculo;
+    return vehiculos;
 }
 
-console.log("Ejercicio 8 -", agregarVehiculo("Ford", 2018, "Ana López"));
-console.log("Ejercicio 8 -", agregarVehiculo("Fiat", 2020));
-console.log("Ejercicio 8 - Vehículos en el taller:", vehiculos);
+console.log(agregarVehiculo("Ford", 2018, "Ana López"));
+console.log(agregarVehiculo("Fiat", 2020));
 
 
-// =====================================================
+// ===============================
 // 9. Modificando productos
-// =====================================================
+// ===============================
 
-// Se renombra a "productosLibreria" para no chocar con la lista del ejercicio 3
-let productosLibreria = [{
+let productos = [{
     nombre: "agenda 2026",
     precio: 35000,
     stock: 100
@@ -340,34 +296,24 @@ let productosLibreria = [{
     stock: 111
 }];
 
-function sacarStock(nombreProducto, cantidad) {
-    const producto = productosLibreria.find(function (p) {
-        return p.nombre === nombreProducto;
-    });
+function sacarStock(nombreProducto, cantidadASacar) {
+    let producto = productos.find(p => p.nombre == nombreProducto);
 
-    if (!producto) {
-        return "No se encontró el producto " + nombreProducto;
-    }
+    producto.stock = producto.stock - cantidadASacar;
 
-    if (cantidad > producto.stock) {
-        return "No hay stock suficiente del producto " + producto.nombre + ". Stock actual: " + producto.stock;
-    }
-
-    producto.stock = producto.stock - cantidad;
-
-    if (producto.stock === 0) {
+    if (producto.stock == 0) {
         return "Nos quedamos sin el producto " + producto.nombre + ", reponer!";
     }
     return "Cantidad restante del producto " + producto.nombre + ":" + producto.stock;
 }
 
-console.log("Ejercicio 9 -", sacarStock("pluma", 1));
-console.log("Ejercicio 9 -", sacarStock("cartuchera", 22));
+console.log(sacarStock("pluma", 1));
+console.log(sacarStock("cartuchera", 22));
 
 
-// =====================================================
+// ===============================
 // 10. Veterinaria
-// =====================================================
+// ===============================
 
 let pacientes = [{
     nombre: "Pepito",
@@ -402,21 +348,19 @@ let pacientes = [{
 }];
 
 function buscarPaciente(paciente, veterinario) {
-    const encontrado = pacientes.find(function (p) {
-        return p.nombre === paciente;
-    });
+    let encontrado = pacientes.find(p => p.nombre == paciente);
 
-    if (!encontrado) {
+    if (encontrado == undefined) {
         return "No se encuentra el paciente " + paciente + " entre los pacientes de la veterinaria";
     }
 
-    if (encontrado.veterinario !== veterinario) {
+    if (encontrado.veterinario != veterinario) {
         return "El paciente " + paciente + " no esta asignado entre los pacientes de " + veterinario;
     }
 
     return encontrado;
 }
 
-console.log("Ejercicio 10 -", buscarPaciente("Nino", "Julia"));
-console.log("Ejercicio 10 -", buscarPaciente("Bilbo", "Julia"));
-console.log("Ejercicio 10 -", buscarPaciente("Merlin", "Marcos"));
+console.log(buscarPaciente("Nino", "Julia"));
+console.log(buscarPaciente("Bilbo", "Julia"));
+console.log(buscarPaciente("Merlin", "Marcos"));

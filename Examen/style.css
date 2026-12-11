@@ -111,9 +111,6 @@ input[type="password"],#inputCancion{
 button{
     cursor: pointer;
 }
-.oculto{
-    display: none;
-}
 #murcielago{
     width: 50%;
 }
